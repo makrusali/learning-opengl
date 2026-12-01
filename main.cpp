@@ -13,6 +13,7 @@ int main() {
     GLFWwindow *window;
 
     if (!glfwInit()) {
+        fprintf(stderr, "ERROR: failed to init GLFW\n");
         return -1;
     }
 
@@ -24,6 +25,7 @@ int main() {
     int window_height = 720;
     window = glfwCreateWindow(window_width, window_height, "Learning Opengl", NULL, NULL);
     if (!window) {
+        fprintf(stderr, "ERROR: failed to create window\n");
         glfwTerminate();
         return -1;
     }
@@ -41,6 +43,7 @@ int main() {
         glfwPollEvents();
     }
 
+    glfwDestroyWindow(window);
     glfwTerminate();
 
     return 0;
