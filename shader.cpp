@@ -76,3 +76,8 @@ void shader_set_float(Shader shader, const char *name, float value) {
     GLint location = glGetUniformLocation(shader.program_id, name);
     glUniform1f(location, value);
 }
+
+void shader_set_int(Shader shader, const char *name, int value) {
+    GLint location = glGetUniformLocation(shader.program_id, name);
+    glUniform1i(location, value);
+}
